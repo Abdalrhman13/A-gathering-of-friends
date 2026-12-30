@@ -175,7 +175,7 @@ const games: {
 const gameImages: Record<GameId, string> = {
   spy: "/mafia-logo.png",
   taboo: "/taboo-logo.svg",
-  choice: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1000",
+  choice: "/would-you-rather-logo.png",
   hex: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1000",
   photo: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1000",
   seerah: "https://images.unsplash.com/photo-1564769625905-50e93615e769?w=1000",

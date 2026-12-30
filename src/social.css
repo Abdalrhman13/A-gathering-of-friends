@@ -1961,6 +1961,14 @@ html[data-theme="dark"] .logo-choice:not(.is-correct):not(.is-wrong) {
   background: transparent;
 }
 
+.game-card-visual.game-art-choice.with-image .game-card-image {
+  object-fit: contain;
+}
+
+.game-card-visual.game-art-choice.with-image .game-card-image-overlay {
+  background: transparent;
+}
+
 .game-card-visual.with-image .game-card-image {
   position: absolute;
   inset: 0;
