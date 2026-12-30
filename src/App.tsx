@@ -177,7 +177,7 @@ const gameImages: Record<GameId, string> = {
   taboo: "/taboo-logo.svg",
   choice: "/would-you-rather-logo.png",
   hex: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1000",
-  photo: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1000",
+  photo: "https://images.unsplash.com/photo-1606978806545-6db3922fd1af?w=1000",
   seerah: "/seerah-mosque.png",
   capitals: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1000",
   firstword: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1000",
