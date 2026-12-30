@@ -129,11 +129,10 @@ export default function CapitalsGame({ onBack, theme, muted, onToggleTheme, onTo
             <div className="quiz-question-card capital-country">
               <QuestionImage
                 key={question.country}
-                src={question.image ?? "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1000"}
-                alt={`صورة توضيحية عن المدن والعواصم، ${question.country}`}
+                src={question.image}
+                alt={`علم ${question.country}`}
                 fallback={question.flag}
               />
-              <span className="capital-flag" role="img" aria-label={`علم ${question.country}`}>{question.flag}</span>
               <span>ما عاصمة</span>
               <strong>{question.country}؟</strong>
             </div>

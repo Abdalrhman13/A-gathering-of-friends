@@ -1829,7 +1829,9 @@ html[data-theme="dark"] .game-category-heading > span { color: #d4ccdc; }
 
 .capital-country > span:not(.capital-flag) { color: #575153; font-size: 0.76rem; }
 .capital-country > strong { font-size: 1.35rem; }
-.capital-flag { font-size: 3rem; line-height: 1.2; }
+
+.capital-country .question-image-frame { background: #fff; }
+.capital-country .question-image { object-fit: contain; }
 
 .fill-blank-prompt { justify-items: center; }
 .fill-blank-prompt .fill-blank-quote { width: 100%; }
