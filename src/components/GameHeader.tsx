@@ -151,6 +151,10 @@ export default function GameHeader({ title, icon, rules, onBack, ...actions }: G
         <span><strong>لَمّة أصحاب</strong><small><Icon name={icon} /> {title}</small></span>
       </button>
       <div className="game-header-actions">
+        <button type="button" className="game-home-button" onClick={onBack} aria-label="العودة إلى الصفحة الرئيسية" title="العودة إلى الصفحة الرئيسية">
+          <Icon name="home" />
+          <span>الرئيسية</span>
+        </button>
         <HowToPlayButton title="كيف تلعب؟" content={rules} />
         <HeaderActions {...actions} />
       </div>
