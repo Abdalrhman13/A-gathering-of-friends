@@ -1,4 +1,4 @@
-export type IconName = "sun" | "moon" | "sound" | "mute" | "share" | "help" | "home" | "install" | "mafia" | "taboo" | "choice";
+export type IconName = "sun" | "moon" | "sound" | "mute" | "share" | "help" | "home" | "install" | "mafia" | "taboo" | "choice" | "hex" | "photo" | "logos" | "blank" | "animals" | "economy" | "cars" | "general";
 
 interface IconProps {
   name: IconName;
@@ -58,10 +58,7 @@ export default function Icon({ name, className = "" }: IconProps) {
         </>
       )}
       {name === "mafia" && (
-        <>
-          <path d="M3 9c2.2-3 5.2-4.5 9-4.5S18.8 6 21 9l-2 8H5L3 9Z" />
-          <path d="M7 11h3m4 0h3m-8 0 1 2m7-2-1 2M9 17l1.5 2h3L16 17" />
-        </>
+        <image href="/mafia-logo.png" x="0" y="0" width="24" height="24" preserveAspectRatio="xMidYMid meet" />
       )}
       {name === "taboo" && (
         <>
@@ -72,6 +69,55 @@ export default function Icon({ name, className = "" }: IconProps) {
       {name === "choice" && (
         <>
           <path d="M4 7h15l-3-3m3 3-3 3M20 17H5l3 3m-3-3 3-3" />
+        </>
+      )}
+      {name === "hex" && <path d="m7 2 10 0 5 10-5 10H7L2 12 7 2Z" />}
+      {name === "photo" && (
+        <>
+          <rect x="3" y="5" width="18" height="15" rx="2" />
+          <circle cx="12" cy="12.5" r="3.5" />
+          <path d="M7 5 8.5 3h7L17 5" />
+        </>
+      )}
+      {name === "logos" && (
+        <>
+          <path d="m8 3 4 4-4 4-4-4 4-4Zm8 10 5 5-5 5-5-5 5-5Z" />
+          <circle cx="17" cy="7" r="3" />
+          <path d="m5 17 2-2 2 2-2 2-2-2Z" />
+        </>
+      )}
+      {name === "blank" && (
+        <>
+          <path d="M5 3h10l4 4v14H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+          <path d="M14 3v5h5M7 12h10M7 16h6" />
+        </>
+      )}
+      {name === "animals" && (
+        <>
+          <ellipse cx="12" cy="15.5" rx="5.5" ry="4.3" />
+          <circle cx="5.5" cy="8" r="1.8" />
+          <circle cx="10" cy="5.5" r="1.8" />
+          <circle cx="15" cy="5.5" r="1.8" />
+          <circle cx="19" cy="8" r="1.8" />
+        </>
+      )}
+      {name === "economy" && (
+        <>
+          <path d="M3 20h18M5 17v-5m5 5V7m5 10v-8m5 8V4" />
+          <path d="m4 10 5-5 5 2 6-5" />
+        </>
+      )}
+      {name === "cars" && (
+        <>
+          <path d="m4 11 2-5h12l2 5 2 2v5h-3v-2H5v2H2v-5l2-2Z" />
+          <path d="M6 11h12M6 14h.01M18 14h.01" />
+        </>
+      )}
+      {name === "general" && (
+        <>
+          <circle cx="10.5" cy="10.5" r="7.5" />
+          <path d="M3 10.5h15M10.5 3a12 12 0 0 1 0 15M10.5 3a12 12 0 0 0 0 15M16 16l5 5" />
+          <circle cx="10.5" cy="10.5" r="3" />
         </>
       )}
     </svg>

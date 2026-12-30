@@ -37,4 +37,13 @@ export default defineConfig({
       },
     }),
   ],
+  server: {
+    host: "0.0.0.0",
+    proxy: {
+      "/game-ws": {
+        target: "ws://127.0.0.1:3001",
+        ws: true,
+      },
+    },
+  },
 });

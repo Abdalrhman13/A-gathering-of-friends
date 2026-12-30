@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2469a8"/>
+      <stop offset="1" stop-color="#563da1"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#fff" opacity=".18"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="360" rx="28" fill="url(#background)"/>
+  <rect width="720" height="360" rx="28" fill="url(#dots)"/>
+  <path d="M52 77 69 44l17 33-17 33zM650 250l14-27 14 27-14 27z" fill="#ffd93d"/>
+  <rect x="101" y="77" width="536" height="226" rx="30" fill="#171717"/>
+  <rect x="87" y="63" width="536" height="226" rx="30" fill="#fff4bd" stroke="#171717" stroke-width="9"/>
+  <text x="355" y="213" fill="#171717" font-family="Tahoma, Arial, sans-serif" font-size="94" font-weight="900" text-anchor="middle" direction="rtl" unicode-bidi="plaintext">ممنوعه</text>
+  <path d="m215 246 292-137" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="30"/>
+  <path d="m215 246 292-137" fill="none" stroke="#ed3347" stroke-linecap="round" stroke-width="18"/>
+</svg>

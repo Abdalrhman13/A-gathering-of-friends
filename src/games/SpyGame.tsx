@@ -10,6 +10,7 @@ interface SpyRound {
   word: string;
   spies: number[];
   players: number;
+  playerNames: string[];
   duration: number;
 }
 
@@ -23,6 +24,7 @@ interface SpyGameProps {
 
 export default function SpyGame({ onBack, theme, muted, onToggleTheme, onToggleMute }: SpyGameProps) {
   const [players, setPlayers] = useState(5);
+  const [playerNames, setPlayerNames] = useState(() => Array.from({ length: 5 }, () => ""));
   const [spyCount, setSpyCount] = useState(1);
   const [category, setCategory] = useState<SpyCategory>("random");
   const [duration, setDuration] = useState(3);
@@ -32,6 +34,7 @@ export default function SpyGame({ onBack, theme, muted, onToggleTheme, onToggleM
   const [revealed, setRevealed] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(180);
   const [timerRunning, setTimerRunning] = useState(false);
+  const playerNamesComplete = playerNames.length === players && playerNames.every((name) => name.trim().length > 0);
 
   useEffect(() => {
     if (phase !== "discussion" || !timerRunning || secondsLeft <= 0) return;
@@ -50,9 +53,16 @@ export default function SpyGame({ onBack, theme, muted, onToggleTheme, onToggleM
   }, [phase, timerRunning, secondsLeft, muted]);
 
   const startRound = () => {
+    if (!playerNamesComplete) return;
     playGameSound(muted);
     const spyPlayers = shuffle(Array.from({ length: players }, (_, index) => index + 1)).slice(0, spyCount);
-    setRound({ word: getSpyWord(category), spies: spyPlayers, players, duration: duration * 60 });
+    setRound({
+      word: getSpyWord(category),
+      spies: spyPlayers,
+      players,
+      playerNames: playerNames.map((name) => name.trim()),
+      duration: duration * 60,
+    });
     setPlayerIndex(1);
     setRevealed(false);
     setSecondsLeft(duration * 60);
@@ -77,7 +87,7 @@ export default function SpyGame({ onBack, theme, muted, onToggleTheme, onToggleM
       <GameHeader
         title="مافيا"
         icon="mafia"
-        rules="مرّروا الهاتف ليعرف كل لاعب دوره. يعرف اللاعبون العاديون الكلمة السرية، بينما يحاول أفراد المافيا اكتشافها دون أن يُكشفوا. ناقشوا قبل انتهاء المؤقت ثم اكشفوا الأدوار."
+        rules="اختاروا عدد اللاعبين وأدخلوا أسماءهم، ثم مرّروا الهاتف ليعرف كل لاعب دوره. يعرف اللاعبون العاديون الكلمة السرية، بينما يحاول أفراد المافيا اكتشافها دون أن يُكشفوا. ناقشوا قبل انتهاء المؤقت ثم اكشفوا الأدوار."
         onBack={onBack}
         theme={theme}
         muted={muted}
@@ -97,11 +107,51 @@ export default function SpyGame({ onBack, theme, muted, onToggleTheme, onToggleM
             <div className="field-group">
               <label htmlFor="spy-players">عدد اللاعبين</label>
               <div className="stepper">
-                <button type="button" onClick={() => setPlayers((value) => Math.max(3, value - 1))} aria-label="تقليل اللاعبين">−</button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const count = Math.max(3, players - 1);
+                    setPlayers(count);
+                    setPlayerNames((names) => Array.from({ length: count }, (_, index) => names[index] ?? ""));
+                  }}
+                  aria-label="تقليل اللاعبين"
+                >−</button>
                 <strong id="spy-players">{players} لاعبين</strong>
-                <button type="button" onClick={() => setPlayers((value) => Math.min(10, value + 1))} aria-label="زيادة اللاعبين">+</button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const count = Math.min(10, players + 1);
+                    setPlayers(count);
+                    setPlayerNames((names) => Array.from({ length: count }, (_, index) => names[index] ?? ""));
+                  }}
+                  aria-label="زيادة اللاعبين"
+                >+</button>
               </div>
               <span className="field-hint">من 3 إلى 10 لاعبين</span>
+            </div>
+
+            <div className="field-group">
+              <span className="quiz-label">أسماء اللاعبين</span>
+              <div className="team-name-fields">
+                {playerNames.map((name, index) => (
+                  <label className="team-name-field" key={index}>
+                    <span className="quiz-label">اللاعب {index + 1}</span>
+                    <input
+                      type="text"
+                      value={name}
+                      onChange={(event) => {
+                        const value = event.target.value;
+                        setPlayerNames((names) => names.map((currentName, nameIndex) => nameIndex === index ? value : currentName));
+                      }}
+                      placeholder={`اكتب اسم اللاعب ${index + 1}`}
+                      maxLength={20}
+                      autoComplete="off"
+                      required
+                    />
+                  </label>
+                ))}
+              </div>
+              {!playerNamesComplete && <span className="field-hint">اكتبوا اسم كل لاعب قبل بدء الجولة.</span>}
             </div>
 
             <div className="field-group">
@@ -129,27 +179,31 @@ export default function SpyGame({ onBack, theme, muted, onToggleTheme, onToggleM
               </select>
             </div>
 
-            <button type="button" className="primary-button" onClick={startRound}>ابدأ الجولة <span>←</span></button>
+            <button type="button" className="primary-button" onClick={startRound} disabled={!playerNamesComplete}>ابدأ الجولة <span>←</span></button>
           </section>
         )}
 
         {phase === "passing" && round && (
           <section className="panel pass-panel">
-            <span className="step-indicator">اللاعب {playerIndex} من {round.players}</span>
+            <span className="step-indicator">دور {round.playerNames[playerIndex - 1]} · {playerIndex} من {round.players}</span>
             {!revealed ? (
               <button type="button" className="reveal-card" onClick={() => { playGameSound(muted); setRevealed(true); }}>
                 <span className="reveal-lock">✦</span>
-                <strong>اضغط لمعرفة دورك</strong>
+                <strong>مرّر الهاتف إلى {round.playerNames[playerIndex - 1]}</strong>
                 <small>تأكد أن بقية اللاعبين لا ينظرون إلى الشاشة</small>
               </button>
             ) : (
               <div className={`role-card ${round.spies.includes(playerIndex) ? "spy-role" : ""}`} aria-live="polite">
-                <span>{round.spies.includes(playerIndex) ? "دورك في هذه الجولة" : "الكلمة السرية هي"}</span>
+                <span>{round.spies.includes(playerIndex) ? `دورك يا ${round.playerNames[playerIndex - 1]}` : `الكلمة السرية يا ${round.playerNames[playerIndex - 1]}`}</span>
                 <strong>{round.spies.includes(playerIndex) ? "أنت من المافيا!" : round.word}</strong>
                 <small>{round.spies.includes(playerIndex) ? "حاول ألا تُكشف، واكتشف الكلمة." : "احفظها ولا تخبر أحداً بها."}</small>
               </div>
             )}
-            {revealed && <button type="button" className="primary-button" onClick={advancePlayer}>إخفاء وتمرير للاعب التالي <span>←</span></button>}
+            {revealed && (
+              <button type="button" className="primary-button" onClick={advancePlayer}>
+                {playerIndex >= round.players ? "إخفاء وبدء النقاش" : `إخفاء وتمرير إلى ${round.playerNames[playerIndex]}`} <span>←</span>
+              </button>
+            )}
           </section>
         )}
 
@@ -174,7 +228,7 @@ export default function SpyGame({ onBack, theme, muted, onToggleTheme, onToggleM
             <span className="eyebrow">الكلمة كانت</span>
             <strong className="result-word">{round.word}</strong>
             <p>{round.spies.length === 1 ? "فرد المافيا هو اللاعب:" : "فردا المافيا هما اللاعبان:"}</p>
-            <div className="spy-player-list">{round.spies.map((spy) => <span key={spy}>اللاعب {spy}</span>)}</div>
+            <div className="spy-player-list">{round.spies.map((spy) => <span key={spy}>{round.playerNames[spy - 1]}</span>)}</div>
             <button type="button" className="primary-button" onClick={() => setPhase("setup")}>جولة جديدة <span>↻</span></button>
           </section>
         )}

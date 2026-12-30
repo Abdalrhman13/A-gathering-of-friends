@@ -15,9 +15,16 @@ interface WouldYouRatherGameProps {
 export default function WouldYouRatherGame({ onBack, theme, muted, onToggleTheme, onToggleMute }: WouldYouRatherGameProps) {
   const [questions, setQuestions] = useState(() => shuffle(wouldYouRatherQuestions));
   const [questionIndex, setQuestionIndex] = useState(0);
-  const [vote, setVote] = useState<number | null>(null);
-  const [firstPercent, setFirstPercent] = useState(() => 35 + Math.floor(Math.random() * 31));
+  const [playerCount, setPlayerCount] = useState(4);
+  const [playerNames, setPlayerNames] = useState(() => Array.from({ length: 4 }, () => ""));
+  const [votes, setVotes] = useState<number[]>([]);
   const current = questions[questionIndex];
+  const playersReady = playerNames.length === playerCount && playerNames.every((name) => name.trim().length > 0);
+  const votingComplete = votes.length === playerCount;
+  const firstVotes = votes.filter((vote) => vote === 0).length;
+  const secondVotes = votes.length - firstVotes;
+  const firstPercent = votingComplete ? Math.round((firstVotes / playerCount) * 100) : 0;
+  const secondPercent = 100 - firstPercent;
 
   const nextQuestion = () => {
     playGameSound(muted);
@@ -27,8 +34,15 @@ export default function WouldYouRatherGame({ onBack, theme, muted, onToggleTheme
     } else {
       setQuestionIndex((index) => index + 1);
     }
-    setVote(null);
-    setFirstPercent(35 + Math.floor(Math.random() * 31));
+    setVotes([]);
+  };
+
+  const castVote = (optionIndex: number) => {
+    if (!playersReady || votingComplete) return;
+    playGameSound(muted, "success");
+    setVotes((currentVotes) => currentVotes.length < playerCount
+      ? [...currentVotes, optionIndex]
+      : currentVotes);
   };
 
   return (
@@ -36,7 +50,7 @@ export default function WouldYouRatherGame({ onBack, theme, muted, onToggleTheme
       <GameHeader
         title="لو خيروك؟"
         icon="choice"
-        rules="اقرؤوا الخيارين بصوت عالٍ، ثم يختار كل شخص ما يفضله. شاركوا النتيجة وناقشوا أسباب اختياراتكم. اضغطوا السؤال التالي لمواصلة اللعب."
+        rules="حددوا عدد اللاعبين واكتبوا أسماءهم، ثم مرروا الهاتف ليصوّت كل لاعب بدوره. شاركوا النتيجة وناقشوا اختياراتكم."
         onBack={onBack}
         theme={theme}
         muted={muted}
@@ -45,38 +59,103 @@ export default function WouldYouRatherGame({ onBack, theme, muted, onToggleTheme
       />
 
       <div className="game-content choice-theme">
-        <div className="game-heading">
-          <span className="eyebrow">لعبة جماعية · اختاروا وكشفوا أسراركم</span>
-          <h1>لو خيروك؟</h1>
-          <p>كل واحد يختار، وبعدها ناقشوا اختياراتكم!</p>
-        </div>
-
         {current && (
           <>
-            <div className="question-count">السؤال {questionIndex + 1} <span>من {questions.length}</span></div>
-            <section className="choice-grid" aria-label="خيارات السؤال">
-              {[current.first, current.second].map((option, index) => (
-                <button
-                  key={option}
-                  type="button"
-                  className={`choice-card choice-${index + 1} ${vote === index ? "choice-selected" : ""}`}
-                  onClick={() => { playGameSound(muted, "success"); setVote(index); }}
-                  aria-pressed={vote === index}
-                >
-                  <span className="choice-overline">الخيار {index === 0 ? "الأول" : "الثاني"}</span>
-                  <strong>{option}</strong>
-                  {vote !== null && (
-                    <span className="vote-result">
-                      <span className="vote-bar"><i style={{ width: `${index === 0 ? firstPercent : 100 - firstPercent}%` }} /></span>
-                      <b>{index === 0 ? firstPercent : 100 - firstPercent}% اختاروا هذا</b>
-                    </span>
-                  )}
-                </button>
-              ))}
+            <section className="choice-player-setup" aria-label="إعدادات التصويت الجماعي">
+              <div className="choice-player-heading">
+                <strong>كم عدد اللاعبين؟</strong>
+                <span>من ٢ إلى ١٠</span>
+              </div>
+              <div className="choice-player-counts">
+                {Array.from({ length: 9 }, (_, index) => index + 2).map((count) => (
+                  <button
+                    key={count}
+                    type="button"
+                    className={`choice-player-count ${playerCount === count ? "is-active" : ""}`}
+                    onClick={() => {
+                      setPlayerCount(count);
+                      setPlayerNames((names) => Array.from({ length: count }, (_, index) => names[index] ?? ""));
+                      setVotes([]);
+                    }}
+                    disabled={votes.length > 0 && !votingComplete}
+                    aria-pressed={playerCount === count}
+                  >
+                    {count}
+                  </button>
+                ))}
+              </div>
+              <div className="choice-player-names">
+                {playerNames.map((name, index) => (
+                  <label key={index} className="photo-field choice-player-field" htmlFor={`choice-player-${index + 1}`}>
+                    <span>اسم اللاعب {index + 1}</span>
+                    <input
+                      id={`choice-player-${index + 1}`}
+                      value={name}
+                      onChange={(event) => {
+                        const value = event.target.value;
+                        setPlayerNames((names) => names.map((currentName, nameIndex) => nameIndex === index ? value : currentName));
+                      }}
+                      placeholder="اكتب الاسم"
+                      maxLength={20}
+                      autoComplete="nickname"
+                      disabled={votes.length > 0}
+                      aria-required="true"
+                    />
+                  </label>
+                ))}
+              </div>
+              <p>اكتبوا أسماء اللاعبين ليظهر اسم صاحب الدور أثناء التصويت.</p>
             </section>
-            {vote !== null && (
+
+            <section className="choice-board" aria-label="سؤال لو خيروك">
+              <header className="choice-board-heading">
+                <h1>لو خيروك؟</h1>
+                <span className="choice-board-underline" aria-hidden="true" />
+              </header>
+              <div className="question-count">
+                السؤال {questionIndex + 1} <span>من {questions.length}</span>
+              </div>
+              <div className={`choice-turn ${votingComplete ? "choice-turn-complete" : ""}`} aria-live="polite">
+                {votingComplete
+                  ? "اكتمل التصويت! شوفوا رأي المجموعة 🎉"
+                  : playersReady
+                    ? `دور ${playerNames[votes.length].trim()} · ${votes.length + 1} من ${playerCount}`
+                    : "اكتبوا أسماء اللاعبين للبدء"}
+              </div>
+              <div className="choice-grid" role="group" aria-label="خيارات السؤال">
+                <span className="choice-divider" aria-hidden="true" />
+                {[
+                  { option: current.first, emoji: current.firstEmoji },
+                  { option: current.second, emoji: current.secondEmoji },
+                ].map(({ option, emoji }, index) => (
+                  <button
+                    key={option}
+                    type="button"
+                    className={`choice-card choice-${index + 1} ${votingComplete && firstVotes !== secondVotes && (index === 0 ? firstVotes > secondVotes : secondVotes > firstVotes) ? "choice-selected" : ""}`}
+                    onClick={() => castVote(index)}
+                    disabled={votingComplete || !playersReady}
+                    aria-pressed={votingComplete && (index === 0 ? firstVotes > secondVotes : secondVotes > firstVotes)}
+                  >
+                    <span className="choice-overline">الخيار {index === 0 ? "الأول" : "الثاني"}</span>
+                    <strong>{option}</strong>
+                    <span className="choice-illustration" aria-hidden="true">{emoji}</span>
+                    {votingComplete && (
+                      <span className="vote-result">
+                        <span className="vote-bar"><i style={{ width: `${index === 0 ? firstPercent : secondPercent}%` }} /></span>
+                        <b>{index === 0 ? firstVotes : secondVotes} من {playerCount} · {index === 0 ? firstPercent : secondPercent}%</b>
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </section>
+            {votingComplete && (
               <div className="choice-feedback" aria-live="polite">
-                <p>اختيارك: <strong>{vote === 0 ? current.first : current.second}</strong></p>
+                <p>
+                  {firstVotes === secondVotes
+                    ? <>تعادل! كل خيار حصل على <strong>{firstVotes} أصوات</strong>.</>
+                    : <>أغلبكم اختار <strong>{firstVotes > secondVotes ? current.first : current.second}</strong>، بفارق {Math.abs(firstVotes - secondVotes)} صوت.</>}
+                </p>
                 <button type="button" className="primary-button" onClick={nextQuestion}>
                   {questionIndex + 1 === questions.length ? "ابدأوا من جديد" : "السؤال التالي"} <span>←</span>
                 </button>
