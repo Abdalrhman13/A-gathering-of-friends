@@ -138,13 +138,15 @@ export default function SeerahGame({ onBack, theme, muted, onToggleTheme, onTogg
               <span className={currentTeam === 0 && !answered ? "is-current" : ""}>{teamLabels[0]} <strong>{teamScores[0]}</strong></span>
               <span className={currentTeam === 1 && !answered ? "is-current" : ""}>{teamLabels[1]} <strong>{teamScores[1]}</strong></span>
             </div>}
-            <QuestionImage
-              key={question.question}
-              src={question.image ?? "https://images.unsplash.com/photo-1564769625905-50e93615e769?w=1000"}
-              alt="صورة توضيحية للثقافة الإسلامية"
-              fallback="📚"
-            />
-            <h2 className="quiz-question">{question.question}</h2>
+            <div className="quiz-question-card">
+              <QuestionImage
+                key={question.question}
+                src={question.image ?? "https://images.unsplash.com/photo-1564769625905-50e93615e769?w=1000"}
+                alt="صورة توضيحية للثقافة الإسلامية"
+                fallback="📚"
+              />
+              <h2 className="quiz-question">{question.question}</h2>
+            </div>
             <div className="quiz-answers">
               {question.answers.map((answer, index) => {
                 const isCorrect = answered && index === question.correctIndex;

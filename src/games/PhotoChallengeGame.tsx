@@ -391,15 +391,19 @@ export default function PhotoChallengeGame({
                   )}
 
                   {room.phase === "playing" && room.pendingQuestion && (
-                    <div className="photo-question-box">
+                    <div className="quiz-question-card photo-question-box">
                       <span>{room.pendingQuestion.youAreAsker ? "سؤالك للمنافس" : `سؤال ${room.pendingQuestion.askerName}`}</span>
                       <strong>{room.pendingQuestion.question}</strong>
                       {room.pendingQuestion.youAreAsker ? (
                         <p>بانتظار إجابة منافسك بنعم أو لا…</p>
                       ) : (
                         <div className="photo-answer-actions">
-                          <button type="button" onClick={() => answerQuestion(true)} disabled={!connected}>نعم</button>
-                          <button type="button" onClick={() => answerQuestion(false)} disabled={!connected}>لا</button>
+                          <button className="quiz-answer" type="button" onClick={() => answerQuestion(true)} disabled={!connected}>
+                            <span>نعم</span>
+                          </button>
+                          <button className="quiz-answer" type="button" onClick={() => answerQuestion(false)} disabled={!connected}>
+                            <span>لا</span>
+                          </button>
                         </div>
                       )}
                     </div>

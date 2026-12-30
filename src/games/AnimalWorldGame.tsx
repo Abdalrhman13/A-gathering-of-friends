@@ -117,13 +117,15 @@ export default function AnimalWorldGame({ onBack, theme, muted, onToggleTheme, o
             </div>
             {mode === "teams" && !answered && <TeamTurnBanner teamIndex={currentTeam} teamName={teamLabels[currentTeam]} />}
             {mode === "teams" && <TeamScoreboard teamNames={teamLabels} scores={teamScores} currentTeam={currentTeam} answered={answered} />}
-            <QuestionImage
-              key={question.question}
-              src={question.image ?? "https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=1000"}
-              alt="صورة توضيحية من عالم الحيوان"
-              fallback="🐾"
-            />
-            <h2 className="quiz-question">{question.question}</h2>
+            <div className="quiz-question-card">
+              <QuestionImage
+                key={question.question}
+                src={question.image ?? "https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=1000"}
+                alt="صورة توضيحية من عالم الحيوان"
+                fallback="🐾"
+              />
+              <h2 className="quiz-question">{question.question}</h2>
+            </div>
             <div className="quiz-answers">
               {question.answers.map((answer, index) => (
                 <button

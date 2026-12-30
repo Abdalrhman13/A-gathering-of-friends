@@ -116,8 +116,10 @@ export default function FillBlankGame({ onBack, theme, muted, onToggleTheme, onT
             </div>
             {mode === "teams" && !answered && <TeamTurnBanner teamIndex={currentTeam} teamName={teamLabels[currentTeam]} />}
             {mode === "teams" && <TeamScoreboard teamNames={teamLabels} scores={teamScores} currentTeam={currentTeam} answered={answered} />}
-            <span className="fill-blank-category">{question.category}</span>
-            <blockquote className="fill-blank-quote">{question.text}</blockquote>
+            <div className="quiz-question-card fill-blank-prompt">
+              <span className="fill-blank-category">{question.category}</span>
+              <blockquote className="fill-blank-quote">{question.text}</blockquote>
+            </div>
             <div className="quiz-answers">
               {question.answers.map((answer, index) => (
                 <button

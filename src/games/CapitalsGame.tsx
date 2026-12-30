@@ -126,7 +126,7 @@ export default function CapitalsGame({ onBack, theme, muted, onToggleTheme, onTo
             </div>
             {mode === "teams" && !answered && <TeamTurnBanner teamIndex={currentTeam} teamName={teamLabels[currentTeam]} />}
             {mode === "teams" && <TeamScoreboard teamNames={teamLabels} scores={teamScores} currentTeam={currentTeam} answered={answered} />}
-            <div className="capital-country">
+            <div className="quiz-question-card capital-country">
               <QuestionImage
                 key={question.country}
                 src={question.image ?? "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1000"}

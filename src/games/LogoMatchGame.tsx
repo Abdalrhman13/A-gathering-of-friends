@@ -152,12 +152,12 @@ export default function LogoMatchGame({ onBack, theme, muted, onToggleTheme, onT
             </div>
             {mode === "teams" && !answered && <TeamTurnBanner teamIndex={currentTeam} teamName={teamLabels[currentTeam]} />}
             {mode === "teams" && <TeamScoreboard teamNames={teamLabels} scores={teamScores} currentTeam={currentTeam} answered={answered} />}
-            <div className="logo-reference">
+            <div className="quiz-question-card logo-reference">
               <span className="logo-reference-label">الشعار المرجعي</span>
               <LogoMark design={round.reference} />
               <strong>{round.reference.name}</strong>
+              <p className="logo-prompt">اختروا النسخة المطابقة</p>
             </div>
-            <p className="logo-prompt">اختروا النسخة المطابقة</p>
             <div className="logo-choices">
               {round.choices.map((choice, index) => {
                 const isCorrect = answered && choice.correct;

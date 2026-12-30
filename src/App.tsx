@@ -235,6 +235,15 @@ function GameCardVisual({ game }: { game: (typeof games)[number] }) {
 }
 
 function HomePage({ onSelect, theme, muted, onToggleTheme, onToggleMute }: HomePageProps) {
+  const [selectedCategory, setSelectedCategory] = useState<GameCategory | "all">("all");
+  const visibleCategories = selectedCategory === "all"
+    ? gameCategories
+    : gameCategories.filter((category) => category.id === selectedCategory);
+  const visibleGames = selectedCategory === "all"
+    ? games
+    : games.filter((game) => game.category === selectedCategory);
+  const sectionTitle = gameCategories.find((category) => category.id === selectedCategory)?.label ?? "ألعاب اللمّة";
+
   return (
     <main className="home-page" dir="rtl">
       <header className="home-header">
@@ -281,14 +290,32 @@ function HomePage({ onSelect, theme, muted, onToggleTheme, onToggleMute }: HomeP
 
         <section className="games-section" id="games" aria-labelledby="games-title">
           <div className="section-heading">
-            <div><span className="section-kicker">اختاروا وابدأوا</span><h2 id="games-title">ألعاب اللمّة <span>✨</span></h2></div>
-            <span className="games-available">{games.length} ألعاب متاحة</span>
+            <div><span className="section-kicker">اختاروا وابدأوا</span><h2 id="games-title">{sectionTitle} <span>✨</span></h2></div>
+            <span className="games-available">{visibleGames.length} ألعاب متاحة</span>
           </div>
-          <div className="category-tabs" aria-label="عرض جميع فئات الألعاب">
-            <span className="category-tab is-active">الكل</span>
+          <div className="category-tabs" role="group" aria-label="تصفية الألعاب حسب الفئة">
+            <button
+              className={`category-tab ${selectedCategory === "all" ? "is-active" : ""}`}
+              type="button"
+              aria-pressed={selectedCategory === "all"}
+              onClick={() => setSelectedCategory("all")}
+            >
+              الكل
+            </button>
+            {gameCategories.map((category) => (
+              <button
+                className={`category-tab ${selectedCategory === category.id ? "is-active" : ""}`}
+                type="button"
+                key={category.id}
+                aria-pressed={selectedCategory === category.id}
+                onClick={() => setSelectedCategory(category.id)}
+              >
+                {category.label}
+              </button>
+            ))}
           </div>
           <div id="games-all" className="game-category-list">
-            {gameCategories.map((group) => {
+            {visibleCategories.map((group) => {
               const categoryGames = games.filter((game) => game.category === group.id);
               return (
                 <section className="game-category-group" key={group.id} aria-labelledby={`category-${group.id}`}>
@@ -315,20 +342,22 @@ function HomePage({ onSelect, theme, muted, onToggleTheme, onToggleMute }: HomeP
                 </section>
               );
             })}
-            <section className="game-category-group" aria-labelledby="category-coming">
-              <div className="game-category-heading">
-                <h3 id="category-coming">قريباً</h3>
-              </div>
-              <div className="games-grid">
-                <article className="home-game-card coming-card">
-                  <div className="coming-icon">?</div>
-                  <span className="coming-label">قريباً</span>
-                  <h3>كيف تعرفني؟</h3>
-                  <p>أسئلة تكشف مين يعرفك أكثر بين أصحابك.</p>
-                  <span className="coming-note">نحضّرها لكم بكل حب <span>💜</span></span>
-                </article>
-              </div>
-            </section>
+            {selectedCategory === "all" && (
+              <section className="game-category-group" aria-labelledby="category-coming">
+                <div className="game-category-heading">
+                  <h3 id="category-coming">قريباً</h3>
+                </div>
+                <div className="games-grid">
+                  <article className="home-game-card coming-card">
+                    <div className="coming-icon">?</div>
+                    <span className="coming-label">قريباً</span>
+                    <h3>كيف تعرفني؟</h3>
+                    <p>أسئلة تكشف مين يعرفك أكثر بين أصحابك.</p>
+                    <span className="coming-note">نحضّرها لكم بكل حب <span>💜</span></span>
+                  </article>
+                </div>
+              </section>
+            )}
           </div>
         </section>
         <footer className="home-footer"><span>صنعت اللمّة عشانكم</span><span>💜</span><span>العبوا، اضحكوا، وخلّوا اللحظة أحلى</span></footer>

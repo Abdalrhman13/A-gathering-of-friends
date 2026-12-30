@@ -274,16 +274,20 @@ export default function HexGame({ onBack, theme, muted, onToggleTheme, onToggleM
               دوركم الآن يا {currentTeamLabel}!
             </div>
             <span className="eyebrow">{activeCell.value} نقطة</span>
-            <h2 id="hex-question-title">{question.question}</h2>
-            <QuestionImage
-              key={question.question}
-              src={question.image ?? "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1000"}
-              alt="صورة توضيحية لمعلومات عامة"
-              fallback="📚"
-            />
+            <div className="quiz-question-card hex-question-card">
+              <QuestionImage
+                key={question.question}
+                src={question.image}
+                alt={question.imageAlt ?? question.question}
+                fallback={question.imageFallback ?? "🌍"}
+              />
+              <h2 id="hex-question-title" className="quiz-question">{question.question}</h2>
+            </div>
             <div className="hex-answer-grid">
               {question.answers.map((answer, index) => (
-                <button type="button" key={answer} onClick={() => answerQuestion(index)}>{answer}</button>
+                <button className="quiz-answer" type="button" key={answer} onClick={() => answerQuestion(index)}>
+                  <span>{answer}</span>
+                </button>
               ))}
             </div>
             <button type="button" className="hex-cancel-button" onClick={() => setSelectedCell(null)}>إلغاء السؤال</button>
