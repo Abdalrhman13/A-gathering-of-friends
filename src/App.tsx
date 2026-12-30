@@ -178,7 +178,7 @@ const gameImages: Record<GameId, string> = {
   choice: "/would-you-rather-logo.png",
   hex: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1000",
   photo: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1000",
-  seerah: "https://images.unsplash.com/photo-1564769625905-50e93615e769?w=1000",
+  seerah: "/seerah-mosque.png",
   capitals: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1000",
   firstword: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1000",
   logos: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1000",
